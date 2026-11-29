@@ -1,0 +1,12 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="1532" height="814.5" viewBox="0 0 1532 814.5" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Gradient" filter="url(#filter0_f_0_120)">
+<path d="M1384 666.5C1384 528.985 1318.89 397.103 1202.99 299.865C1087.09 202.628 929.904 148 766 148C602.096 148 444.906 202.627 329.008 299.865C213.111 397.103 148 528.985 148 666.5L766 666.5H1384Z" fill="#5C53FE"/>
+</g>
+<defs>
+<filter id="filter0_f_0_120" x="0" y="0" width="1532" height="814.5" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="74" result="effect1_foregroundBlur_0_120"/>
+</filter>
+</defs>
+</svg>
