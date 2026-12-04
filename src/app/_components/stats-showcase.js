@@ -196,17 +196,25 @@ function BackgroundArt() {
   );
 }
 
-export default function StatsShowcase() {
+export default function StatsShowcase({ hero }) {
   return (
     <section
       aria-labelledby="stats-heading"
-      className="relative isolate w-full overflow-hidden bg-background text-foreground"
+      className="relative isolate w-full overflow-hidden bg-ink text-white"
     >
       <div className="relative mx-auto w-full max-w-[1440px] [container-type:inline-size]">
-        <div className="relative min-h-[130.6944cqw]">
+        <div className="relative">
           <BackgroundArt />
 
-          <div className="relative px-[4.1667cqw] pb-[5cqw] pt-[66.3194cqw] max-lg:pt-[48cqw] max-md:pt-[36cqw]">
+          {hero ? <div className="relative z-10">{hero}</div> : null}
+
+          <div
+            className={`relative px-[4.1667cqw] pb-[5cqw] ${
+              hero
+                ? "pt-[12cqw] md:pt-[16cqw] lg:pt-[24.8611cqw]"
+                : "pt-[66.3194cqw] max-lg:pt-[48cqw] max-md:pt-[36cqw]"
+            }`}
+          >
             <div className="flex flex-col items-center gap-[3.3333cqw]">
               <h2
                 id="stats-heading"

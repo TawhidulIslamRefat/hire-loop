@@ -5,8 +5,26 @@
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
   --font-heading: var(--font-manrope);
-  --font-stats: var(--font-plus-jakarta-sans);
+  --font-body: var(--font-inter);
   --font-label: var(--font-inter-tight);
+  --font-stats: var(--font-plus-jakarta-sans);
+  --font-display: var(--font-rethink-sans);
+  --font-eyebrow: var(--font-space-mono);
+  --font-ui: var(--font-instrument-sans);
+}
+
+@theme {
+  /* HireLoop landing page palette (from Figma file Hm9DXSa2vuEm0qO5i9eRGL) */
+  --color-ink: #010103;
+  --color-surface: #151516;
+  --color-surface-2: #1a1a1b;
+  --color-surface-3: #1f1f1f;
+  --color-nav: #222222;
+  --color-primary: #5c53fe;
+  --color-primary-hover: #6d65ff;
+  --color-tertiary: #dc02ce;
+  --color-footer-link: #d0d5dd;
+  --color-legal: #acabb2;
 }
 
 @layer theme {
@@ -16,5 +34,57 @@
     --foreground: #ffffff;
     --accent: #5c53fe;
     --tertiary: #dc02ce;
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-ink);
+  }
+
+  body {
+    background-color: var(--color-ink);
+    color: var(--color-foreground, #ffffff);
+    font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: var(--color-primary);
+    color: #ffffff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .hi-visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

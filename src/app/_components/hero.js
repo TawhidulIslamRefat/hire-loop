@@ -1,67 +1,140 @@
 import Image from "next/image";
+import Link from "next/link";
 
-import Globe from "../../images/globe.png";
+const ASSET_BASE = "/figma/landing";
+
+const TRENDING_POSITIONS = [
+  "Product Designer",
+  "AI Engineering",
+  "Dev-ops Engineer",
+];
 
 export default function Hero() {
   return (
-    <section
-      aria-labelledby="hero-heading"
-      className="relative isolate w-full overflow-hidden bg-background text-foreground"
-    >
-      {/* Decorative background glow */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 overflow-hidden"
-      >
-        <div className="absolute left-1/2 top-[-45%] h-[90%] w-[130%] -translate-x-1/2 rounded-full bg-accent/20 blur-[120px]" />
-        <div className="absolute left-1/2 top-[-30%] h-[70%] w-[90%] -translate-x-1/2 rounded-full bg-[#dc02ce]/20 blur-[140px]" />
-      </div>
-
-      <div className="relative mx-auto w-full max-w-[1440px] [container-type:inline-size]">
-        <div className="relative flex min-h-[52cqw] flex-col items-center justify-center gap-[3.3333cqw] px-[4.1667cqw] pb-[5cqw] pt-[10cqw] text-center">
-          <h1
-            id="hero-heading"
-            data-node-id="12022:10571"
-            className="w-full max-w-full font-heading text-[clamp(2.25rem,5.5556cqw,4.5rem)] font-medium leading-[1.15] tracking-[-2px] text-white"
-          >
-            Find your next{" "}
-            <span className="bg-gradient-to-r from-[#5c53fe] via-[#756efa] to-[#dc02ce] bg-clip-text text-transparent">
-              dream job
+    <div className="mx-auto w-full max-w-[784px] px-5 pt-[120px] sm:px-8 md:pt-[170px] lg:px-0 lg:pt-[274px]">
+      <div className="flex flex-col items-center gap-8">
+        <div className="flex items-center">
+          <span
+            aria-hidden="true"
+            className="h-px w-8 shrink-0 bg-white/20 sm:w-16"
+          />
+          <div className="relative flex shrink-0 items-center justify-center gap-4 overflow-clip rounded-3xl border border-[#a8a8a8]/70 bg-[linear-gradient(180deg,#010102_0%,#474747_169.32%)] px-4 py-3 sm:px-6">
+            <span aria-hidden="true" className="text-[22px] leading-none">
+              🎁
             </span>
-          </h1>
-
-          <p className="max-w-[41.6667cqw] font-label text-[clamp(1rem,1.6667cqw,1.25rem)] font-normal leading-[1.65] text-white/70">
-            Discover roles at companies that match your ambition — powered by
-            HireLoop.
-          </p>
-
-          <div className="flex flex-wrap items-center justify-center gap-[1.6667cqw]">
-            <a
-              href="/get-started"
-              className="inline-flex h-[46px] w-[132px] items-center justify-center rounded-[10px] bg-[#5c53fe] font-heading text-[16px] font-semibold text-white transition-colors hover:bg-[#6d65ff] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#5c53fe] md:h-[52px] md:w-[144px] lg:h-[58px] lg:w-[153px] lg:text-[18px]"
-            >
-              Get Started
-            </a>
-            <a
-              href="/jobs"
-              className="inline-flex h-[46px] w-[132px] items-center justify-center rounded-[10px] border border-white/15 bg-white/5 font-heading text-[16px] font-semibold text-white transition-colors hover:border-white/30 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#5c53fe] md:h-[52px] md:w-[144px] lg:h-[58px] lg:w-[153px] lg:text-[18px]"
-            >
-              Browse Jobs
-            </a>
-          </div>
-
-          <div className="relative mt-[3.3333cqw] h-[18cqw] w-full max-w-[54cqw]">
-            <Image
-              src={Globe}
-              alt=""
-              fill
-              priority
-              sizes="(max-width: 1440px) 100vw, 800px"
-              className="h-full w-full object-contain"
+            <p className="whitespace-nowrap font-eyebrow text-sm uppercase leading-[1.2] text-white sm:text-base lg:text-[20px]">
+              <span className="font-bold">50,000+</span>{" "}
+              <span className="text-white/50">new jobs this month</span>
+            </p>
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 rounded-[inherit] shadow-[inset_0px_0px_6px_6px_rgba(0,0,0,0.1)]"
             />
           </div>
+          <span
+            aria-hidden="true"
+            className="h-px w-8 shrink-0 bg-white/20 sm:w-16"
+          />
+        </div>
+
+        <div className="flex w-full flex-col items-center gap-4 text-center text-white">
+          <h1 className="max-w-full text-balance font-heading text-[40px] font-bold leading-[1.15] tracking-[-1.12px] sm:text-[48px] lg:text-[56px]">
+            Find Your Dream Job Today
+          </h1>
+          <p className="max-w-[784px] font-heading text-base font-normal leading-[1.6] text-white/70 sm:text-[18px] lg:text-[20px]">
+            HireLoop connects top talent with world-class companies. Browse
+            thousands of curated opportunities and land your next role — faster.
+          </p>
         </div>
       </div>
-    </section>
+
+      <div className="mt-12 flex flex-col items-center gap-6">
+        <form
+          role="search"
+          aria-label="Find a job"
+          className="flex w-full flex-col gap-2 rounded-2xl border border-white/20 bg-[#101010] p-2 sm:flex-row sm:items-center sm:gap-6 sm:py-2 sm:pl-6 sm:pr-2"
+        >
+          <div className="flex min-w-0 flex-1 items-center gap-2 px-3 py-2 sm:px-0 sm:py-0">
+            <Image
+              src={`${ASSET_BASE}/icon-search.svg`}
+              alt=""
+              width={24}
+              height={24}
+              className="size-6 shrink-0"
+              unoptimized
+            />
+            <label htmlFor="hero-job-search" className="sr-only">
+              Job title, skill or company
+            </label>
+            <input
+              id="hero-job-search"
+              name="query"
+              type="search"
+              placeholder="Job title, skill or company"
+              className="w-full min-w-0 bg-transparent font-body text-[16px] leading-[1.7] text-white placeholder:text-white/70 focus:outline-none"
+            />
+          </div>
+
+          <span
+            aria-hidden="true"
+            className="mx-3 h-px shrink-0 bg-white/20 sm:mx-0 sm:h-[23px] sm:w-px"
+          />
+
+          <div className="flex min-w-0 flex-1 items-center gap-2 px-3 py-2 sm:px-0 sm:py-0">
+            <Image
+              src={`${ASSET_BASE}/icon-location.svg`}
+              alt=""
+              width={24}
+              height={24}
+              className="size-6 shrink-0"
+              unoptimized
+            />
+            <label htmlFor="hero-location-search" className="sr-only">
+              Location or Remote
+            </label>
+            <input
+              id="hero-location-search"
+              name="location"
+              type="search"
+              placeholder="Location or Remote"
+              className="w-full min-w-0 bg-transparent font-body text-[16px] leading-[1.7] text-white placeholder:text-white/70 focus:outline-none"
+            />
+          </div>
+
+          <button
+            type="submit"
+            aria-label="Search jobs"
+            className="inline-flex h-12 w-full shrink-0 items-center justify-center gap-2.5 rounded-xl bg-primary p-3 text-white transition-colors hover:bg-primary-hover max-sm:mt-1 sm:w-12"
+          >
+            <Image
+              src={`${ASSET_BASE}/icon-search-button.svg`}
+              alt=""
+              width={24}
+              height={24}
+              className="size-6"
+              unoptimized
+            />
+          </button>
+        </form>
+
+        <div className="flex flex-wrap items-center justify-center gap-4">
+          <p className="whitespace-nowrap font-heading text-[16px] font-normal leading-[1.3] text-white/70">
+            Trending Position
+          </p>
+          <ul className="flex flex-wrap items-center justify-center gap-2">
+            {TRENDING_POSITIONS.map((position) => (
+              <li key={position}>
+                <Link
+                  href={`/jobs?search=${encodeURIComponent(position)}`}
+                  className="inline-flex items-center justify-center rounded-3xl border border-white/10 bg-[#1a1a1b] px-3 py-1.5 font-heading text-sm leading-[1.5] text-white transition-colors hover:border-white/25 hover:bg-[#242425]"
+                >
+                  {position}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
   );
 }

@@ -12,11 +12,11 @@ const NAV_LINKS = [
   { label: "Pricing", href: "/pricing" },
 ];
 
-const linkClassName =
-  "rounded-sm font-heading text-[18px] font-semibold leading-none text-white transition-colors hover:text-[#c8c2ff] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#5c53fe]";
+const navLinkClass =
+  "rounded-sm font-sans text-[16px] font-normal leading-[1.8] tracking-[-0.2px] text-white transition-colors hover:text-white/70 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary";
 
-const ctaClassName =
-  "inline-flex h-[46px] w-[132px] items-center justify-center rounded-[10px] bg-[#5c53fe] font-heading text-[16px] font-semibold text-white transition-colors hover:bg-[#6d65ff] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#5c53fe] md:h-[52px] md:w-[144px] lg:h-[58px] lg:w-[153px] lg:text-[18px]";
+const getStartedClass =
+  "inline-flex h-[52px] items-center justify-center rounded-[12px] border border-[#090a15]/10 bg-primary px-[24px] font-ui text-[18px] font-medium leading-[1.45] text-white shadow-[inset_0px_3px_10px_0px_rgba(255,255,255,0.2)] transition-colors hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary";
 
 function MenuIcon({ isOpen }) {
   return (
@@ -44,16 +44,16 @@ export default function Navbar() {
   const closeMenu = () => setIsMenuOpen(false);
 
   return (
-    <header data-node-id="12022:10936" className="relative z-50 text-white">
+    <header className="absolute inset-x-0 top-0 z-50 px-4 pt-4 text-white md:px-6 md:pt-5 lg:px-[60px] lg:pt-[24px]">
       <nav
         aria-label="Primary navigation"
-        className="flex h-[72px]  items-center rounded-[6px] bg-[#222222] pl-4 pr-4 md:h-[81px] md:pl-[25px] md:pr-[12px]"
+        className="mx-auto flex h-[60px] w-full max-w-[1320px] items-center justify-between rounded-[16px] bg-nav pl-4 pr-2 md:h-[68px] md:pl-5 lg:h-[74px] lg:pl-[24px] lg:pr-[8px]"
       >
         <Link
           href="/"
           aria-label="HireLoop home"
           onClick={closeMenu}
-          className="shrink-0 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#5c53fe]"
+          className="shrink-0 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
         >
           <Image
             src={logoImage}
@@ -61,35 +61,41 @@ export default function Navbar() {
             width={154}
             height={44}
             priority
-            className="h-9 w-auto md:h-[48px] md:w-[169px]"
+            className="h-[36px] w-auto md:h-[40px] lg:h-[44px]"
           />
         </Link>
 
-        <div className="ml-auto hidden items-center lg:flex">
-          {NAV_LINKS.map((link, index) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className={`${linkClassName} ${
-                index === 1 ? "lg:ml-[36px]" : index === 2 ? "lg:ml-[34px]" : ""
-              }`}
-            >
-              {link.label}
-            </Link>
-          ))}
-          <Link
-            href="/sign-in"
-            className={`${linkClassName} lg:ml-[74px] lg:text-[#756efa]`}
-          >
-            Sign In
-          </Link>
-          <Link href="/get-started" className={`${ctaClassName} lg:ml-[45px]`}>
-            Get Started
-          </Link>
+        <div className="hidden items-center pl-8 pr-2 py-2 lg:flex">
+          <div className="flex items-center gap-[24px]">
+            <div className="flex items-center gap-[40px]">
+              {NAV_LINKS.map((link) => (
+                <Link key={link.href} href={link.href} className={navLinkClass}>
+                  {link.label}
+                </Link>
+              ))}
+            </div>
+
+            <span aria-hidden="true" className="h-[24px] w-px bg-white/15" />
+
+            <div className="flex items-center gap-[16px]">
+              <Link
+                href="/sign-in"
+                className="inline-flex items-center justify-center rounded-[12px] px-[24px] py-[16px] font-heading text-[18px] font-semibold leading-[1.45] text-primary transition-colors hover:text-primary-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+              >
+                Sign In
+              </Link>
+              <Link href="/get-started" className={`${getStartedClass} w-[143px]`}>
+                Get Started
+              </Link>
+            </div>
+          </div>
         </div>
 
         <div className="ml-auto flex items-center gap-3 lg:hidden">
-          <Link href="/get-started" className={`${ctaClassName} hidden md:inline-flex`}>
+          <Link
+            href="/get-started"
+            className={`${getStartedClass} hidden h-[46px] px-5 text-[16px] md:inline-flex`}
+          >
             Get Started
           </Link>
           <button
@@ -98,7 +104,7 @@ export default function Navbar() {
             aria-expanded={isMenuOpen}
             aria-controls="navbar-mobile-menu"
             onClick={() => setIsMenuOpen((open) => !open)}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-[8px] border border-white/15 text-white transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5c53fe]"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-[10px] border border-white/15 text-white transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
             <MenuIcon isOpen={isMenuOpen} />
           </button>
@@ -108,33 +114,33 @@ export default function Navbar() {
       <div
         id="navbar-mobile-menu"
         hidden={!isMenuOpen}
-        className="absolute inset-x-0 top-full rounded-b-[6px] border-t border-white/10 bg-[#222222] px-4 pb-6 pt-3 shadow-2xl md:px-[29px]"
+        className="absolute inset-x-4 top-[calc(100%-4px)] rounded-[16px] border border-white/10 bg-nav px-4 pb-4 pt-2 shadow-2xl md:inset-x-6 lg:hidden"
       >
-        <ul className="flex flex-col gap-1">
+        <ul className="flex flex-col">
           {NAV_LINKS.map((link) => (
             <li key={link.href}>
               <Link
                 href={link.href}
                 onClick={closeMenu}
-                className="block rounded-md px-2 py-3 font-heading text-[18px] font-semibold text-white transition-colors hover:bg-white/10"
+                className="block rounded-lg px-2 py-3 font-sans text-[16px] text-white transition-colors hover:bg-white/10"
               >
                 {link.label}
               </Link>
             </li>
           ))}
         </ul>
-        <div className="mt-3 flex flex-col gap-3 border-t border-white/10 pt-4 md:flex-row md:items-center md:justify-between">
+        <div className="mt-2 flex flex-col gap-2 border-t border-white/10 pt-4">
           <Link
             href="/sign-in"
             onClick={closeMenu}
-            className="rounded-md px-2 py-3 font-heading text-[18px] font-semibold text-[#756efa] transition-colors hover:bg-white/10"
+            className="rounded-lg px-2 py-3 font-heading text-[18px] font-semibold text-primary transition-colors hover:bg-white/10"
           >
             Sign In
           </Link>
           <Link
             href="/get-started"
             onClick={closeMenu}
-            className={`${ctaClassName} w-full text-center md:hidden`}
+            className={`${getStartedClass} w-full text-center`}
           >
             Get Started
           </Link>
