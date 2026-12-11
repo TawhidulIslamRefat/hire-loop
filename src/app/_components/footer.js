@@ -36,19 +36,19 @@ const SOCIALS = [
   {
     label: "Facebook",
     href: "https://www.facebook.com",
-    icon: `${ASSET_BASE}/icon-facebook.svg`,
+    icon: `${ASSET_BASE}/icon-facebook.png`,
     highlighted: false,
   },
   {
     label: "Pinterest",
     href: "https://www.pinterest.com",
-    icon: `${ASSET_BASE}/icon-pinterest.svg`,
+    icon: `${ASSET_BASE}/icon-pinterest.png`,
     highlighted: true,
   },
   {
     label: "LinkedIn",
     href: "https://www.linkedin.com",
-    icon: `${ASSET_BASE}/icon-linkedin.svg`,
+    icon: `${ASSET_BASE}/icon-linkedin.png`,
     highlighted: false,
   },
 ];
@@ -56,7 +56,7 @@ const SOCIALS = [
 export default function Footer() {
   return (
     <footer className="relative z-10 w-full bg-ink">
-      <div className="mx-auto w-full max-w-[1320px] rounded-2xl bg-ink px-5 py-10 sm:px-8 lg:px-0">
+      <div className="relative mx-auto w-full max-w-[1320px] rounded-2xl bg-ink px-5 py-10 sm:px-8 lg:px-0">
         <div className="flex flex-col gap-12 lg:flex-row lg:items-start lg:justify-between">
           <div className="flex max-w-[288px] flex-col gap-6">
             <Link
@@ -117,9 +117,9 @@ export default function Footer() {
                   <Image
                     src={social.icon}
                     alt=""
-                    width={24}
-                    height={24}
-                    className="h-5 w-auto max-w-5"
+                    width={96}
+                    height={96}
+                    className="size-6"
                     unoptimized
                   />
                 </a>
@@ -128,10 +128,14 @@ export default function Footer() {
           </ul>
 
           <div className="flex flex-col gap-2 font-heading text-sm font-normal leading-[1.9] text-[#acabb2] sm:flex-row sm:items-center sm:gap-6 lg:text-[16px]">
-            <p className="opacity-70">Copyright 2024 —Programming Hero</p>
             <p>Terms &amp; Policy - Privacy Guideline</p>
           </div>
         </div>
+
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 rounded-2xl bg-black/50"
+        />
       </div>
     </footer>
   );

@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import {
   Geist,
   Geist_Mono,
@@ -11,7 +12,7 @@ import {
 } from "next/font/google";
 
 import "./globals.css";
-import Navbar from "./_components/navbar";
+import SiteNavbar from "./_components/site-navbar";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -79,7 +80,9 @@ export default function RootLayout({ children }) {
         >
           Skip to main content
         </a>
-        <Navbar />
+        <Suspense fallback={null}>
+          <SiteNavbar />
+        </Suspense>
         {children}
       </body>
     </html>

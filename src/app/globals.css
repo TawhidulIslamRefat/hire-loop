@@ -25,6 +25,16 @@
   --color-tertiary: #dc02ce;
   --color-footer-link: #d0d5dd;
   --color-legal: #acabb2;
+
+  /* App / dashboard palette (from Figma "Hireloop 2.0" screens) */
+  --color-app: #08080a;
+  --color-panel: #0b0b0d;
+  --color-elevated: #141418;
+  --color-elevated-2: #1a1a1f;
+  --color-hairline: #ffffff12;
+  --color-muted: #a0a0ab;
+  --color-soft: #ededef;
+  --color-brand: #635bff;
 }
 
 @layer theme {

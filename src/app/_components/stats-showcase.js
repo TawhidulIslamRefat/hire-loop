@@ -61,7 +61,7 @@ const STATS = [
 
 function StatIcon({ stat }) {
   return (
-    <div className="relative h-[1.6667cqw] w-[1.6667cqw] shrink-0 overflow-clip">
+    <div className="relative size-5 shrink-0 overflow-clip lg:size-[1.6667cqw]">
       {stat.iconInset ? (
         <div className={`absolute ${stat.iconInset}`}>
           <div className={`absolute ${stat.imageInset}`}>
@@ -209,7 +209,7 @@ export default function StatsShowcase({ hero }) {
           {hero ? <div className="relative z-10">{hero}</div> : null}
 
           <div
-            className={`relative px-[4.1667cqw] pb-[5cqw] ${
+            className={`relative px-[4.1667cqw] pb-[4.7222cqw] ${
               hero
                 ? "pt-[12cqw] md:pt-[16cqw] lg:pt-[24.8611cqw]"
                 : "pt-[66.3194cqw] max-lg:pt-[48cqw] max-md:pt-[36cqw]"
@@ -228,17 +228,17 @@ export default function StatsShowcase({ hero }) {
 
               <ul
                 data-node-id="12022:10538"
-                className="grid w-full grid-cols-1 gap-[1.6667cqw] sm:grid-cols-2 lg:grid-cols-4"
+                className="grid w-full grid-cols-2 gap-3 sm:gap-[1.6667cqw] lg:grid-cols-4"
               >
                 {STATS.map((stat) => (
                   <li
                     key={stat.nodeId}
                     data-node-id={stat.nodeId}
-                    className="flex aspect-[312/254] min-w-0 flex-col items-start justify-between rounded-[1.1111cqw] border border-white/10 bg-[linear-gradient(180deg,#010102_12.226%,#313131_177.27%)] p-[1.6667cqw] transition duration-300 hover:-translate-y-[0.35cqw] hover:border-white/20 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                    className="flex aspect-[312/254] min-w-0 flex-col items-start justify-between rounded-xl border border-white/10 bg-[linear-gradient(180deg,#010102_12.226%,#313131_177.27%)] p-3.5 transition duration-300 hover:-translate-y-[0.35cqw] hover:border-white/20 motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:rounded-[1.1111cqw] sm:p-[1.6667cqw]"
                   >
                     <StatIcon stat={stat} />
 
-                    <div className="flex flex-col items-start gap-[1.1111cqw] text-white">
+                    <div className="flex flex-col items-start gap-1 text-white sm:gap-[1.1111cqw]">
                       <p className="font-stats text-[clamp(2rem,3.8889cqw,3.5rem)] font-semibold leading-[1.15] tracking-[-1.12px]">
                         {stat.value}
                       </p>

@@ -10,7 +10,7 @@ export default function SectionHeading({ id, eyebrow, title }) {
       </div>
       <h2
         id={id}
-        className="max-w-[488px] text-balance text-center font-heading text-[32px] font-semibold leading-[1.15] tracking-[-0.96px] text-white sm:text-[40px] lg:text-[48px]"
+        className="max-w-[488px] text-center font-heading text-[32px] font-semibold leading-[1.15] tracking-[-0.96px] text-white sm:text-[40px] lg:text-[48px]"
       >
         {title}
       </h2>

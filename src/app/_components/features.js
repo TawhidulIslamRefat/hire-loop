@@ -62,7 +62,7 @@ export default function Features() {
 
         <ul className="mt-12 grid w-full grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:mt-16 lg:grid-cols-4 lg:gap-y-12">
           {FEATURES.map((feature) => (
-            <li key={feature.title} className="flex items-center gap-6">
+            <li key={feature.title} className="flex items-center gap-6 lg:h-[85px]">
               <div className="flex size-20 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-[linear-gradient(180deg,#010102_12.226%,#313131_177.27%)] p-6">
                 <Image
                   src={feature.icon}

@@ -7,16 +7,33 @@ const ASSET_BASE = "/figma/landing";
 
 export default function CallToAction() {
   return (
-    <div className="relative isolate overflow-hidden bg-ink">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+    <div className="relative isolate mt-[18px] overflow-hidden bg-ink">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 aspect-[1440/964] w-full overflow-hidden"
+      >
         <Image
-          src={`${ASSET_BASE}/cta-grid.svg`}
+          src={`${ASSET_BASE}/cta-glow.png`}
           alt=""
           fill
           sizes="100vw"
           className="object-cover object-top"
           unoptimized
         />
+
+        <div className="absolute inset-0 opacity-50">
+          <div className="absolute inset-[0.1%_-3.69%_-11.6%_-3.68%]">
+            <Image
+              src={`${ASSET_BASE}/cta-lines.svg`}
+              alt=""
+              fill
+              sizes="100vw"
+              className="object-fill"
+              unoptimized
+            />
+          </div>
+          <div className="absolute inset-[17.77%_0_-4.69%_0] bg-[linear-gradient(180deg,rgba(6,4,11,0)_0%,#000000_48.539%)]" />
+        </div>
       </div>
 
       <section

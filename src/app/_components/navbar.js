@@ -16,7 +16,7 @@ const navLinkClass =
   "rounded-sm font-sans text-[16px] font-normal leading-[1.8] tracking-[-0.2px] text-white transition-colors hover:text-white/70 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary";
 
 const getStartedClass =
-  "inline-flex h-[52px] items-center justify-center rounded-[12px] border border-[#090a15]/10 bg-primary px-[24px] font-ui text-[18px] font-medium leading-[1.45] text-white shadow-[inset_0px_3px_10px_0px_rgba(255,255,255,0.2)] transition-colors hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary";
+  "inline-flex h-[52px] items-center justify-center whitespace-nowrap rounded-[12px] border border-[#090a15]/10 bg-primary px-[24px] font-ui text-[18px] font-medium leading-[1.45] text-white shadow-[inset_0px_3px_10px_0px_rgba(255,255,255,0.2)] transition-colors hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary";
 
 function MenuIcon({ isOpen }) {
   return (

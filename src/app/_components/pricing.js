@@ -134,32 +134,37 @@ function PlanCard({ plan, billing }) {
   );
 }
 
-export default function Pricing() {
+export default function Pricing({ heading = true }) {
   const [billing, setBilling] = useState("monthly");
 
   return (
     <section
-      aria-labelledby="pricing-heading"
-      className="w-full bg-ink px-5 py-[72px] text-white sm:px-8 md:px-10 lg:px-[60px] lg:py-[120px]"
+      aria-labelledby={heading ? "pricing-heading" : undefined}
+      aria-label={heading ? undefined : "Pricing plans"}
+      className={`${heading ? "mt-[18px]" : "mt-0"} w-full bg-ink px-5 py-[72px] text-white sm:px-8 md:px-10 lg:px-[60px] lg:py-[120px]`}
     >
       <div className="mx-auto flex w-full max-w-[1320px] flex-col items-center">
-        <SectionHeading
-          id="pricing-heading"
-          eyebrow="Pricing"
-          title="Pay for the leverage, not the listings"
-        />
+        {heading ? (
+          <SectionHeading
+            id="pricing-heading"
+            eyebrow="Pricing"
+            title="Pay for the leverage, not the listings"
+          />
+        ) : null}
 
-        <div className="mt-12 flex w-full flex-col items-center gap-6 lg:mt-16">
+        <div
+          className={`flex w-full flex-col items-center gap-6 ${heading ? "mt-12 lg:mt-16" : ""}`}
+        >
           <div
             role="group"
             aria-label="Billing period"
-            className="inline-flex items-start gap-2 rounded-[36px] border border-[#f6f6f6]/10 bg-white/15 p-2"
+            className="inline-flex h-[59px] items-center gap-2 rounded-[36px] border border-[#f6f6f6]/10 bg-white/15 p-2"
           >
             <button
               type="button"
               aria-pressed={billing === "monthly"}
               onClick={() => setBilling("monthly")}
-              className={`flex items-center justify-center rounded-[40px] border border-[#090a15]/10 px-4 py-2 font-body text-base font-medium leading-[1.5] tracking-[-0.36px] transition-colors lg:text-[18px] ${
+              className={`flex h-[43px] items-center justify-center rounded-[40px] border border-[#090a15]/10 px-4 font-body text-base font-medium leading-[1.5] tracking-[-0.36px] transition-colors lg:text-[18px] ${
                 billing === "monthly" ? activeToggleClass : idleToggleClass
               }`}
             >
@@ -169,12 +174,12 @@ export default function Pricing() {
               type="button"
               aria-pressed={billing === "yearly"}
               onClick={() => setBilling("yearly")}
-              className={`flex items-center justify-center gap-2 rounded-[40px] border border-[#090a15]/10 py-2 pl-3 pr-2 font-body text-base font-medium leading-[1.5] tracking-[-0.36px] transition-colors lg:text-[18px] ${
+              className={`flex h-[43px] items-center justify-center gap-2 rounded-[40px] border border-[#090a15]/10 pl-3 pr-2 font-body text-base font-medium leading-[1.5] tracking-[-0.36px] transition-colors lg:text-[18px] ${
                 billing === "yearly" ? activeToggleClass : idleToggleClass
               }`}
             >
               Yearly
-              <span className="flex items-center justify-center rounded-3xl border border-[#7a7b8f]/10 bg-tertiary px-2.5 py-2 font-sans text-[13px] font-normal leading-[1.8] tracking-[-0.2px] text-white lg:text-[16px]">
+              <span className="flex h-[27px] items-center justify-center rounded-3xl border border-[#7a7b8f]/10 bg-tertiary px-2.5 font-sans text-[13px] font-normal leading-none tracking-[-0.2px] text-white lg:text-[16px]">
                 25%
               </span>
             </button>

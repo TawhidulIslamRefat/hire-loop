@@ -19,9 +19,14 @@ export default function Hero() {
             className="h-px w-8 shrink-0 bg-white/20 sm:w-16"
           />
           <div className="relative flex shrink-0 items-center justify-center gap-4 overflow-clip rounded-3xl border border-[#a8a8a8]/70 bg-[linear-gradient(180deg,#010102_0%,#474747_169.32%)] px-4 py-3 sm:px-6">
-            <span aria-hidden="true" className="text-[22px] leading-none">
-              🎁
-            </span>
+            <Image
+              src={`${ASSET_BASE}/icon-gift.svg`}
+              alt=""
+              width={24}
+              height={24}
+              className="size-6 shrink-0"
+              unoptimized
+            />
             <p className="whitespace-nowrap font-eyebrow text-sm uppercase leading-[1.2] text-white sm:text-base lg:text-[20px]">
               <span className="font-bold">50,000+</span>{" "}
               <span className="text-white/50">new jobs this month</span>
