@@ -1,0 +1,237 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  CANDIDATE
+  RECRUITER
+  ADMIN
+}
+
+enum UserStatus {
+  ACTIVE
+  SUSPENDED
+}
+
+enum JobStatus {
+  DRAFT
+  ACTIVE
+  CLOSED
+  EXPIRED
+}
+
+enum JobType {
+  FULL_TIME
+  PART_TIME
+  CONTRACT
+  INTERNSHIP
+  FREELANCE
+}
+
+enum WorkMode {
+  ON_SITE
+  HYBRID
+  REMOTE
+}
+
+enum ApplicationStatus {
+  APPLIED
+  REVIEW
+  SHORTLISTED
+  INTERVIEWING
+  OFFERED
+  REJECTED
+  HIRED
+}
+
+enum BillingPeriod {
+  MONTHLY
+  YEARLY
+}
+
+enum PaymentStatus {
+  PENDING
+  SUCCEEDED
+  FAILED
+  REFUNDED
+}
+
+model Plan {
+  id           String    @id
+  name         String
+  tagline      String?
+  monthlyPrice Int       @default(0)
+  yearlyPrice  Int       @default(0)
+  features     String[]  @default([])
+  highlighted  Boolean   @default(false)
+  sortOrder    Int       @default(0)
+  users        User[]
+  payments     Payment[]
+
+  @@map("plans")
+}
+
+model User {
+  id           String        @id @default(cuid())
+  name         String
+  email        String        @unique
+  passwordHash String
+  role         Role          @default(CANDIDATE)
+  status       UserStatus    @default(ACTIVE)
+  headline     String?
+  bio          String?
+  skills       String[]      @default([])
+  phone        String?
+  location     String?
+  avatarUrl    String?
+  resumeName   String?
+  resumeUrl    String?
+  planId       String?
+  plan         Plan?         @relation(fields: [planId], references: [id], onDelete: SetNull)
+  planBilling  BillingPeriod?
+  planRenewsAt DateTime?
+  companyId    String?
+  company      Company?      @relation(fields: [companyId], references: [id], onDelete: SetNull)
+  jobs         Job[]         @relation("PostedJobs")
+  applications Application[]
+  savedJobs    SavedJob[]
+  payments     Payment[]
+  activities   Activity[]
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  @@index([role, status])
+  @@index([companyId])
+  @@map("users")
+}
+
+model Company {
+  id          String   @id @default(cuid())
+  name        String   @unique
+  slug        String   @unique
+  industry    String
+  size        String
+  location    String
+  website     String?
+  description String?
+  logoUrl     String?
+  verified    Boolean  @default(true)
+  recruiters  User[]
+  jobs        Job[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("companies")
+}
+
+model Job {
+  id               String        @id @default(cuid())
+  slug             String        @unique
+  title            String
+  description      String
+  category         String
+  type             JobType
+  workMode         WorkMode      @default(ON_SITE)
+  seniority        String?
+  location         String
+  isRemote         Boolean       @default(false)
+  salaryMin        Int?
+  salaryMax        Int?
+  salaryCurrency   String        @default("USD")
+  salaryPeriod     String        @default("year")
+  salaryLabel      String?
+  easyApply        Boolean       @default(false)
+  hot              Boolean       @default(false)
+  status           JobStatus     @default(ACTIVE)
+  responsibilities String[]      @default([])
+  requirements     String[]      @default([])
+  skills           String[]      @default([])
+  benefits         String[]      @default([])
+  views            Int           @default(0)
+  companyId        String
+  company          Company       @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  postedById       String?
+  postedBy         User?         @relation("PostedJobs", fields: [postedById], references: [id], onDelete: SetNull)
+  applications     Application[]
+  savedBy          SavedJob[]
+  publishedAt      DateTime      @default(now())
+  deadline         DateTime?
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+
+  @@index([status, publishedAt])
+  @@index([companyId])
+  @@index([type, workMode])
+  @@map("jobs")
+}
+
+model SavedJob {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  jobId     String
+  job       Job      @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@unique([userId, jobId])
+  @@index([userId, createdAt])
+  @@map("saved_jobs")
+}
+
+model Application {
+  id              String            @id @default(cuid())
+  jobId           String
+  job             Job               @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  applicantId     String
+  applicant       User              @relation(fields: [applicantId], references: [id], onDelete: Cascade)
+  status          ApplicationStatus @default(APPLIED)
+  coverLetter     String?
+  resumeUrl       String?
+  experienceYears Int?
+  createdAt       DateTime          @default(now())
+  updatedAt       DateTime          @updatedAt
+
+  @@unique([jobId, applicantId])
+  @@index([applicantId, createdAt])
+  @@index([jobId, status])
+  @@map("applications")
+}
+
+model Payment {
+  id                    String        @id @default(cuid())
+  userId                String?
+  user                  User?         @relation(fields: [userId], references: [id], onDelete: SetNull)
+  email                 String
+  planId                String
+  plan                  Plan          @relation(fields: [planId], references: [id], onDelete: Restrict)
+  billing               BillingPeriod
+  amount                Int
+  currency              String        @default("usd")
+  status                PaymentStatus @default(PENDING)
+  stripeSessionId       String        @unique
+  stripePaymentIntentId String?
+  createdAt             DateTime      @default(now())
+  updatedAt             DateTime      @updatedAt
+
+  @@index([userId, createdAt])
+  @@index([status, createdAt])
+  @@map("payments")
+}
+
+model Activity {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  type      String
+  message   String
+  highlight String?
+  createdAt DateTime @default(now())
+
+  @@index([userId, createdAt])
+  @@map("activities")
+}
