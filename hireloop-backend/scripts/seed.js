@@ -1,7 +1,27 @@
-import { PrismaClient } from "@prisma/client";
-import bcrypt from "bcryptjs";
+import "dotenv/config";
 
-const prisma = new PrismaClient();
+import bcrypt from "bcryptjs";
+import mongoose from "mongoose";
+
+import { connectDB, disconnectDB } from "../config/db.js";
+import {
+  Activity,
+  Application,
+  Company,
+  Job,
+  Payment,
+  Plan,
+  SavedJob,
+  User,
+} from "../models/index.js";
+
+/**
+ * Seeds the database with the content that used to live in
+ * `src/app/_components/dashboard/data.js`, so every Figma screen stays
+ * populated after the migration.
+ *
+ * Run with: npm run seed
+ */
 
 const SEED_PASSWORD = process.env.SEED_PASSWORD || "Password123!";
 
@@ -12,7 +32,7 @@ const daysAhead = (days) => new Date(now + days * 24 * 60 * 60 * 1000);
 
 const PLANS = [
   {
-    id: "starter",
+    slug: "starter",
     name: "Starter",
     tagline: "Essentials to get moving",
     monthlyPrice: 0,
@@ -27,7 +47,7 @@ const PLANS = [
     sortOrder: 1,
   },
   {
-    id: "growth",
+    slug: "growth",
     name: "Growth",
     tagline: "Everything you need to land the role",
     monthlyPrice: 1700,
@@ -42,7 +62,7 @@ const PLANS = [
     sortOrder: 2,
   },
   {
-    id: "pro",
+    slug: "pro",
     name: "Pro",
     tagline: "Advanced tools for a faster search",
     monthlyPrice: 2000,
@@ -57,7 +77,7 @@ const PLANS = [
     sortOrder: 3,
   },
   {
-    id: "premium",
+    slug: "premium",
     name: "Premium",
     tagline: "The full HireLoop experience",
     monthlyPrice: 9900,
@@ -72,7 +92,7 @@ const PLANS = [
     sortOrder: 4,
   },
   {
-    id: "enterprise",
+    slug: "enterprise",
     name: "Enterprise",
     tagline: "Hiring teams operating at scale",
     monthlyPrice: 129900,
@@ -232,9 +252,9 @@ const JOBS = [
     title: "Senior Product Designer",
     company: "TechFlow Systems",
     location: "San Francisco, CA (Remote)",
-    type: "FULL_TIME",
-    workMode: "REMOTE",
-    seniority: "Senior",
+    type: "full-time",
+    workMode: "remote",
+    seniority: "senior",
     category: "Design",
     salaryMin: 140000,
     salaryMax: 180000,
@@ -263,9 +283,9 @@ const JOBS = [
     title: "Lead Frontend Engineer",
     company: "FinGrid Solutions",
     location: "New York, NY",
-    type: "FULL_TIME",
-    workMode: "HYBRID",
-    seniority: "Lead",
+    type: "full-time",
+    workMode: "hybrid",
+    seniority: "lead",
     category: "Engineering",
     salaryMin: 165000,
     salaryMax: 210000,
@@ -295,9 +315,9 @@ const JOBS = [
     title: "UX Researcher",
     company: "CreativeStudio",
     location: "Austin, TX",
-    type: "CONTRACT",
-    workMode: "ON_SITE",
-    seniority: "Mid",
+    type: "contract",
+    workMode: "on-site",
+    seniority: "mid",
     category: "Design",
     salaryMin: 110000,
     salaryMax: 145000,
@@ -326,9 +346,9 @@ const JOBS = [
     title: "Machine Learning Engineer",
     company: "HealthAI Corp",
     location: "Boston, MA (Remote)",
-    type: "FULL_TIME",
-    workMode: "REMOTE",
-    seniority: "Senior",
+    type: "full-time",
+    workMode: "remote",
+    seniority: "senior",
     category: "Engineering",
     salaryMin: 180000,
     salaryMax: 250000,
@@ -357,9 +377,9 @@ const JOBS = [
     title: "Frontend Developer",
     company: "HirePulse Network",
     location: "Remote (New York, USA)",
-    type: "FULL_TIME",
-    workMode: "REMOTE",
-    seniority: "Mid",
+    type: "full-time",
+    workMode: "remote",
+    seniority: "mid",
     category: "Engineering",
     salaryMin: 25,
     salaryMax: 40,
@@ -390,9 +410,9 @@ const JOBS = [
     title: "Frontend Engineer",
     company: "Vercel",
     location: "Remote, Global",
-    type: "FULL_TIME",
-    workMode: "REMOTE",
-    seniority: "Mid",
+    type: "full-time",
+    workMode: "remote",
+    seniority: "mid",
     category: "Engineering",
     salaryMin: 140000,
     salaryMax: 180000,
@@ -421,9 +441,9 @@ const JOBS = [
     title: "Staff UX Researcher",
     company: "Linear",
     location: "New York, NY (On-site)",
-    type: "FULL_TIME",
-    workMode: "ON_SITE",
-    seniority: "Staff",
+    type: "full-time",
+    workMode: "on-site",
+    seniority: "staff",
     category: "Design",
     salaryMin: 180000,
     salaryMax: 220000,
@@ -452,9 +472,9 @@ const JOBS = [
     title: "Full Stack Developer",
     company: "Meta",
     location: "Menlo Park, CA (Hybrid)",
-    type: "FULL_TIME",
-    workMode: "HYBRID",
-    seniority: "Senior",
+    type: "full-time",
+    workMode: "hybrid",
+    seniority: "senior",
     category: "Engineering",
     salaryMin: 150000,
     salaryMax: 210000,
@@ -483,9 +503,9 @@ const JOBS = [
     title: "Design Systems Lead",
     company: "Spotify",
     location: "Remote, USA",
-    type: "FULL_TIME",
-    workMode: "REMOTE",
-    seniority: "Lead",
+    type: "full-time",
+    workMode: "remote",
+    seniority: "lead",
     category: "Design",
     salaryMin: 190000,
     salaryMax: 240000,
@@ -514,9 +534,9 @@ const JOBS = [
     title: "DevOps Specialist",
     company: "HirePulse Platform",
     location: "Berlin, Germany",
-    type: "FULL_TIME",
-    workMode: "ON_SITE",
-    seniority: "Senior",
+    type: "full-time",
+    workMode: "on-site",
+    seniority: "senior",
     category: "Infrastructure",
     salaryMin: 95000,
     salaryMax: 120000,
@@ -546,9 +566,9 @@ const JOBS = [
     title: "Product Marketing Lead",
     company: "HirePulse Network",
     location: "Remote (EU/US)",
-    type: "FULL_TIME",
-    workMode: "REMOTE",
-    seniority: "Lead",
+    type: "full-time",
+    workMode: "remote",
+    seniority: "lead",
     category: "Marketing",
     salaryMin: 80000,
     salaryMax: 105000,
@@ -578,9 +598,9 @@ const JOBS = [
     title: "QA Automation Engineer",
     company: "HirePulse Platform",
     location: "Berlin, Germany (Hybrid)",
-    type: "PART_TIME",
-    workMode: "HYBRID",
-    seniority: "Mid",
+    type: "part-time",
+    workMode: "hybrid",
+    seniority: "mid",
     category: "Quality",
     salaryMin: 35,
     salaryMax: 50,
@@ -591,7 +611,7 @@ const JOBS = [
     hot: false,
     publishedAt: daysAgo(1),
     deadline: daysAgo(30),
-    status: "EXPIRED",
+    status: "expired",
     description:
       "HirePulse Platform is looking for a part-time QA Automation Engineer to harden our release pipeline. You will build end-to-end test coverage for our web app and API.",
     responsibilities: [
@@ -612,9 +632,9 @@ const JOBS = [
     title: "Marketing Director",
     company: "Vanguard",
     location: "Malvern, PA (Hybrid)",
-    type: "FULL_TIME",
-    workMode: "HYBRID",
-    seniority: "Director",
+    type: "full-time",
+    workMode: "hybrid",
+    seniority: "director",
     category: "Marketing",
     salaryMin: 150000,
     salaryMax: 190000,
@@ -643,9 +663,9 @@ const JOBS = [
     title: "Backend Architect",
     company: "CloudScale",
     location: "Seattle, WA (Remote)",
-    type: "FULL_TIME",
-    workMode: "REMOTE",
-    seniority: "Staff",
+    type: "full-time",
+    workMode: "remote",
+    seniority: "staff",
     category: "Engineering",
     salaryMin: 200000,
     salaryMax: 260000,
@@ -674,9 +694,9 @@ const JOBS = [
     title: "UX Research Lead",
     company: "Humanize",
     location: "Remote (US)",
-    type: "FULL_TIME",
-    workMode: "HYBRID",
-    seniority: "Lead",
+    type: "full-time",
+    workMode: "hybrid",
+    seniority: "lead",
     category: "Design",
     salaryMin: 170000,
     salaryMax: 215000,
@@ -707,35 +727,35 @@ const USERS = [
     key: "jane",
     name: "Jane Doe",
     email: "jane.doe@example.com",
-    role: "CANDIDATE",
+    role: "candidate",
     headline: "Senior UX/UI Designer",
     bio: "Passionate designer with 5+ years of experience crafting user-centric digital experiences for SaaS products and marketplaces.",
     skills: ["Figma", "UI Design", "Prototyping"],
     location: "New York, USA",
     resumeName: "Jane_Doe_Resume_2023.pdf",
-    planId: "growth",
-    planBilling: "MONTHLY",
+    planSlug: "growth",
+    planBilling: "monthly",
     planRenewsAt: daysAhead(18),
   },
   {
     key: "alex",
     name: "Alex Sterling",
     email: "alex.sterling@hirepulse.network",
-    role: "RECRUITER",
+    role: "recruiter",
     headline: "Senior Technical Recruiter",
     bio: "Recruiter helping engineering teams hire thoughtful builders. I focus on candidate experience, structured interviews and transparent processes.",
     skills: ["Sourcing", "Interviewing", "Employer Branding"],
     location: "London, UK",
     company: "HirePulse Network",
-    planId: "premium",
-    planBilling: "YEARLY",
+    planSlug: "premium",
+    planBilling: "yearly",
     planRenewsAt: daysAhead(120),
   },
   {
     key: "admin",
     name: "Alex Rivera",
     email: "admin@hireloop.com",
-    role: "ADMIN",
+    role: "admin",
     headline: "Platform Administrator",
     bio: "Operating the HireLoop marketplace: trust & safety, growth analytics and platform operations.",
     skills: ["Operations", "Trust & Safety", "Analytics"],
@@ -745,18 +765,18 @@ const USERS = [
     key: "julianne",
     name: "Julianne Moore",
     email: "julianne.moore@example.com",
-    role: "CANDIDATE",
+    role: "candidate",
     headline: "Senior Product Designer",
     skills: ["Product Design", "Design Systems"],
     location: "Brooklyn, NY",
-    planId: "pro",
-    planBilling: "MONTHLY",
+    planSlug: "pro",
+    planBilling: "monthly",
   },
   {
     key: "robert",
     name: "Robert Downey",
     email: "robert.downey@example.com",
-    role: "CANDIDATE",
+    role: "candidate",
     headline: "Backend Engineer",
     skills: ["Go", "Node.js", "PostgreSQL"],
     location: "Austin, TX",
@@ -765,7 +785,7 @@ const USERS = [
     key: "emma",
     name: "Emma Stone",
     email: "emma.stone@example.com",
-    role: "CANDIDATE",
+    role: "candidate",
     headline: "Marketing Lead",
     skills: ["Brand Strategy", "Content"],
     location: "Los Angeles, CA",
@@ -774,7 +794,7 @@ const USERS = [
     key: "chris",
     name: "Chris Pratt",
     email: "chris.pratt@example.com",
-    role: "CANDIDATE",
+    role: "candidate",
     headline: "Product Manager",
     skills: ["Roadmapping", "Analytics"],
     location: "Seattle, WA",
@@ -783,7 +803,7 @@ const USERS = [
     key: "priya",
     name: "Priya Shah",
     email: "priya.shah@example.com",
-    role: "CANDIDATE",
+    role: "candidate",
     headline: "Frontend Engineer",
     skills: ["React", "TypeScript", "Accessibility"],
     location: "London, UK",
@@ -792,7 +812,7 @@ const USERS = [
     key: "jordan",
     name: "Jordan Davis",
     email: "jordan.davis@example.com",
-    role: "CANDIDATE",
+    role: "candidate",
     headline: "Product Designer",
     skills: ["Figma", "Prototyping"],
     location: "Chicago, IL",
@@ -801,8 +821,8 @@ const USERS = [
     key: "marcus",
     name: "Marcus Webb",
     email: "m.webb@outlook.com",
-    role: "CANDIDATE",
-    status: "SUSPENDED",
+    role: "candidate",
+    status: "suspended",
     headline: "Data Analyst",
     skills: ["SQL", "Python"],
     location: "Toronto, CA",
@@ -811,7 +831,7 @@ const USERS = [
     key: "liam",
     name: "Liam Chen",
     email: "liam.chen@gmail.com",
-    role: "CANDIDATE",
+    role: "candidate",
     headline: "Full Stack Developer",
     skills: ["React", "Node.js"],
     location: "Vancouver, CA",
@@ -820,7 +840,7 @@ const USERS = [
     key: "elena",
     name: "Elena Rodriguez",
     email: "elena.r@talentflow.io",
-    role: "RECRUITER",
+    role: "recruiter",
     headline: "Talent Partner",
     company: "Nexus Lab",
   },
@@ -828,7 +848,7 @@ const USERS = [
     key: "tom",
     name: "Tom Hiddleston",
     email: "t.hiddles@loki-tech.com",
-    role: "RECRUITER",
+    role: "recruiter",
     headline: "Head of Talent",
     company: "Quantum",
   },
@@ -836,21 +856,21 @@ const USERS = [
     key: "marcusrec",
     name: "Marcus King",
     email: "marcus.k@techcorp.io",
-    role: "RECRUITER",
+    role: "recruiter",
     headline: "Engineering Manager",
     company: "TechFlow Systems",
-    planId: "enterprise",
-    planBilling: "MONTHLY",
+    planSlug: "enterprise",
+    planBilling: "monthly",
   },
   {
     key: "sarah",
     name: "Sarah Jenkins",
     email: "sarah.k@techflow.io",
-    role: "RECRUITER",
+    role: "recruiter",
     headline: "Design Director",
     company: "CreativeStudio",
-    planId: "pro",
-    planBilling: "YEARLY",
+    planSlug: "pro",
+    planBilling: "yearly",
   },
 ];
 
@@ -863,19 +883,68 @@ const SAVED_JOB_SLUGS = [
 ];
 
 const JANE_APPLICATIONS = [
-  { slug: "senior-product-designer", status: "REVIEW", days: 0.1, experience: 6 },
-  { slug: "ux-researcher", status: "SHORTLISTED", days: 4, experience: 6 },
-  { slug: "machine-learning-engineer", status: "OFFERED", days: 14, experience: 6 },
-  { slug: "backend-architect", status: "REJECTED", days: 7, experience: 6 },
-  { slug: "frontend-developer", status: "APPLIED", days: 0.5, experience: 6 },
+  { slug: "senior-product-designer", status: "review", days: 0.1, experience: 6 },
+  { slug: "ux-researcher", status: "shortlisted", days: 4, experience: 6 },
+  { slug: "machine-learning-engineer", status: "offered", days: 14, experience: 6 },
+  { slug: "backend-architect", status: "rejected", days: 7, experience: 6 },
+  { slug: "frontend-developer", status: "applied", days: 0.5, experience: 6 },
 ];
 
 const RECRUITER_APPLICATIONS = [
-  { slug: "frontend-developer", user: "julianne", status: "INTERVIEWING", days: 2, experience: 6 },
-  { slug: "frontend-developer", user: "robert", status: "APPLIED", days: 1, experience: 4 },
-  { slug: "product-marketing-lead", user: "emma", status: "REVIEW", days: 3, experience: 8 },
-  { slug: "lead-frontend-engineer", user: "chris", status: "REJECTED", days: 5, experience: 5 },
-  { slug: "frontend-developer", user: "priya", status: "SHORTLISTED", days: 4, experience: 5 },
+  { slug: "frontend-developer", user: "julianne", status: "interviewing", days: 2, experience: 6 },
+  { slug: "frontend-developer", user: "robert", status: "applied", days: 1, experience: 4 },
+  { slug: "product-marketing-lead", user: "emma", status: "review", days: 3, experience: 8 },
+  { slug: "lead-frontend-engineer", user: "chris", status: "rejected", days: 5, experience: 5 },
+  { slug: "frontend-developer", user: "priya", status: "shortlisted", days: 4, experience: 5 },
+];
+
+const ACTIVITIES = [
+  {
+    type: "application_update",
+    message:
+      "Application for Senior Product Designer at TechFlow Systems updated to 'Under Review'",
+    highlight: "Under Review",
+    createdAt: hoursAgo(2),
+  },
+  {
+    type: "job_alert",
+    message: "New Job Alert: Lead Frontend Engineer at FinGrid Solutions matches your profile.",
+    createdAt: hoursAgo(5),
+  },
+  {
+    type: "message",
+    message: "You have a new message from Sarah Jenkins (Hiring Manager at CloudOps).",
+    createdAt: daysAgo(1),
+  },
+  {
+    type: "application_update",
+    message: "Application for UX Researcher at CreativeStudio moved to 'Shortlisted'.",
+    highlight: "Shortlisted",
+    createdAt: daysAgo(2),
+  },
+  {
+    type: "job_alert",
+    message: "New Job Alert: Backend Architect at CloudScale matches your profile.",
+    createdAt: daysAgo(3),
+  },
+  {
+    type: "message",
+    message: "Your interview with HealthAI Corp is confirmed for Friday at 10:00.",
+    createdAt: daysAgo(4),
+  },
+];
+
+const BILLING_HISTORY = [
+  { planSlug: "growth", billing: "monthly", amount: 2900, status: "succeeded", days: 0.3, email: "jane.doe@example.com", user: "jane" },
+  { planSlug: "growth", billing: "monthly", amount: 2900, status: "succeeded", days: 31, email: "jane.doe@example.com", user: "jane" },
+  { planSlug: "growth", billing: "monthly", amount: 2900, status: "succeeded", days: 62, email: "jane.doe@example.com", user: "jane" },
+  { planSlug: "starter", billing: "monthly", amount: 1200, status: "succeeded", days: 93, email: "jane.doe@example.com", user: "jane" },
+  { planSlug: "enterprise", billing: "monthly", amount: 450000, status: "succeeded", days: 0.2, email: "jordan.daniels@enterprise.co", user: "marcusrec" },
+  { planSlug: "pro", billing: "monthly", amount: 29900, status: "succeeded", days: 1, email: "sarah.k@techflow.io", user: "sarah" },
+  { planSlug: "starter", billing: "monthly", amount: 4900, status: "pending", days: 2, email: "marcus.lee@gmail.com", user: "liam" },
+  { planSlug: "enterprise", billing: "yearly", amount: 1200000, status: "failed", days: 9, email: "e.lopez@globalfoundries.com", user: "marcus" },
+  { planSlug: "premium", billing: "yearly", amount: 49900, status: "succeeded", days: 4, email: "sarah.j@creativestudio.com" },
+  { planSlug: "enterprise", billing: "monthly", amount: 129900, status: "succeeded", days: 6, email: "marcus.k@techcorp.io", user: "marcusrec" },
 ];
 
 const ADMIN_USER_ROWS = [
@@ -888,232 +957,155 @@ const ADMIN_USER_ROWS = [
 ];
 
 async function main() {
+  await connectDB();
+
   console.log("Clearing existing data…");
-  await prisma.activity.deleteMany();
-  await prisma.application.deleteMany();
-  await prisma.savedJob.deleteMany();
-  await prisma.payment.deleteMany();
-  await prisma.job.deleteMany();
-  await prisma.user.deleteMany();
-  await prisma.company.deleteMany();
-  await prisma.plan.deleteMany();
+  await Promise.all([
+    Activity.deleteMany({}),
+    Application.deleteMany({}),
+    SavedJob.deleteMany({}),
+    Payment.deleteMany({}),
+    Job.deleteMany({}),
+    User.deleteMany({}),
+    Company.deleteMany({}),
+    Plan.deleteMany({}),
+  ]);
 
-  console.log("Seeding plans and companies…");
-  await prisma.plan.createMany({ data: PLANS });
+  console.log("Seeding plans…");
+  const plans = await Plan.insertMany(PLANS);
+  const planBySlug = Object.fromEntries(plans.map((plan) => [plan.slug, plan]));
 
-  const companies = {};
-  for (const company of COMPANIES) {
-    companies[company.name] = await prisma.company.create({ data: company });
-  }
+  console.log("Seeding companies…");
+  const companies = await Company.insertMany(COMPANIES);
+  const companyByName = Object.fromEntries(companies.map((company) => [company.name, company]));
 
   console.log("Seeding users…");
   const passwordHash = await bcrypt.hash(SEED_PASSWORD, 12);
   const users = {};
 
   for (const user of USERS) {
-    const { key, company, planId, ...data } = user;
-    users[key] = await prisma.user.create({
-      data: {
-        ...data,
-        passwordHash,
-        companyId: company ? companies[company].id : undefined,
-        planId: planId ?? undefined,
-      },
+    const {
+      key,
+      company,
+      planSlug,
+      planBilling,
+      planRenewsAt,
+      ...data
+    } = user;
+
+    users[key] = await User.create({
+      ...data,
+      passwordHash,
+      emailVerified: new Date(),
+      companyId: company ? companyByName[company]?._id : undefined,
+      planId: planSlug ? planBySlug[planSlug]?._id : undefined,
+      planBilling: planBilling ?? "monthly",
+      planRenewsAt: planRenewsAt ?? null,
     });
   }
 
   console.log("Seeding jobs…");
   const jobs = {};
+
   for (const job of JOBS) {
-    const {
-      company,
-      salaryCurrency,
-      salaryPeriod,
-      status,
-      ...data
-    } = job;
-    const companyRecord = companies[company];
-    const postedBy =
+    const { company, ...data } = job;
+    const companyRecord = companyByName[company];
+
+    if (!companyRecord) {
+      throw new Error(`Seed job "${job.slug}" references unknown company "${company}"`);
+    }
+
+    const postedById =
       company === "HirePulse Network"
-        ? users.alex.id
+        ? users.alex?._id
         : company === "HirePulse Platform"
-          ? users.marcusrec.id
+          ? users.marcusrec?._id
           : undefined;
 
-    jobs[data.slug] = await prisma.job.create({
-      data: {
-        ...data,
-        salaryCurrency: salaryCurrency ?? "USD",
-        salaryPeriod: salaryPeriod ?? "year",
-        status: status ?? "ACTIVE",
-        isRemote: data.workMode === "REMOTE",
-        companyId: companyRecord.id,
-        postedById: postedBy,
-      },
+    jobs[data.slug] = await Job.create({
+      ...data,
+      salaryCurrency: data.salaryCurrency ?? "USD",
+      salaryPeriod: data.salaryPeriod ?? "year",
+      status: data.status ?? "active",
+      isRemote: data.workMode === "remote",
+      companyId: companyRecord._id,
+      postedById,
     });
   }
 
   console.log("Seeding saved jobs…");
-  await prisma.savedJob.createMany({
-    data: SAVED_JOB_SLUGS.map((slug) => ({
-      userId: users.jane.id,
-      jobId: jobs[slug].id,
-      createdAt: daysAgo(SAVED_JOB_SLUGS.indexOf(slug) * 2 + 0.1),
+  await SavedJob.insertMany(
+    SAVED_JOB_SLUGS.map((slug, index) => ({
+      userId: users.jane._id,
+      jobId: jobs[slug]._id,
+      createdAt: daysAgo(index * 2 + 0.1),
     })),
-  });
+  );
 
   console.log("Seeding applications…");
-  const applicationData = [
+  await Application.insertMany([
     ...JANE_APPLICATIONS.map((application) => ({
-      jobId: jobs[application.slug].id,
-      applicantId: users.jane.id,
+      jobId: jobs[application.slug]._id,
+      applicantId: users.jane._id,
       status: application.status,
       experienceYears: application.experience,
       createdAt: daysAgo(application.days),
     })),
     ...RECRUITER_APPLICATIONS.map((application) => ({
-      jobId: jobs[application.slug].id,
-      applicantId: users[application.user].id,
+      jobId: jobs[application.slug]._id,
+      applicantId: users[application.user]._id,
       status: application.status,
       experienceYears: application.experience,
       createdAt: daysAgo(application.days),
     })),
-  ];
-  await prisma.application.createMany({ data: applicationData });
+  ]);
 
   console.log("Seeding activity feed…");
-  await prisma.activity.createMany({
-    data: [
-      {
-        userId: users.jane.id,
-        type: "APPLICATION_UPDATE",
-        message:
-          "Application for Senior Product Designer at TechFlow Systems updated to 'Under Review'",
-        highlight: "Under Review",
-        createdAt: hoursAgo(2),
-      },
-      {
-        userId: users.jane.id,
-        type: "JOB_ALERT",
-        message: "New Job Alert: Lead Frontend Engineer at FinGrid Solutions matches your profile.",
-        createdAt: hoursAgo(5),
-      },
-      {
-        userId: users.jane.id,
-        type: "MESSAGE",
-        message: "You have a new message from Sarah Jenkins (Hiring Manager at CloudOps).",
-        createdAt: daysAgo(1),
-      },
-      {
-        userId: users.jane.id,
-        type: "APPLICATION_UPDATE",
-        message:
-          "Application for UX Researcher at CreativeStudio moved to 'Shortlisted'.",
-        highlight: "Shortlisted",
-        createdAt: daysAgo(2),
-      },
-      {
-        userId: users.jane.id,
-        type: "JOB_ALERT",
-        message: "New Job Alert: Backend Architect at CloudScale matches your profile.",
-        createdAt: daysAgo(3),
-      },
-      {
-        userId: users.jane.id,
-        type: "MESSAGE",
-        message: "Your interview with HealthAI Corp is confirmed for Friday at 10:00.",
-        createdAt: daysAgo(4),
-      },
-    ],
-  });
+  await Activity.insertMany(
+    ACTIVITIES.map((activity) => ({
+      ...activity,
+      userId: users.jane._id,
+    })),
+  );
 
   console.log("Seeding payments…");
-  const billingHistory = [
-    { planId: "growth", billing: "MONTHLY", amount: 2900, status: "SUCCEEDED", days: 0.3, email: users.jane.email, userId: users.jane.id },
-    { planId: "growth", billing: "MONTHLY", amount: 2900, status: "SUCCEEDED", days: 31, email: users.jane.email, userId: users.jane.id },
-    { planId: "growth", billing: "MONTHLY", amount: 2900, status: "SUCCEEDED", days: 62, email: users.jane.email, userId: users.jane.id },
-    { planId: "starter", billing: "MONTHLY", amount: 1200, status: "SUCCEEDED", days: 93, email: users.jane.email, userId: users.jane.id },
-    {
-      planId: "enterprise",
-      billing: "MONTHLY",
-      amount: 450000,
-      status: "SUCCEEDED",
-      days: 0.2,
-      email: "jordan.daniels@enterprise.co",
-      userId: users.marcusrec.id,
-    },
-    {
-      planId: "pro",
-      billing: "MONTHLY",
-      amount: 29900,
-      status: "SUCCEEDED",
-      days: 1,
-      email: "sarah.k@techflow.io",
-      userId: users.sarah.id,
-    },
-    {
-      planId: "starter",
-      billing: "MONTHLY",
-      amount: 4900,
-      status: "PENDING",
-      days: 2,
-      email: "marcus.lee@gmail.com",
-      userId: users.liam.id,
-    },
-    {
-      planId: "enterprise",
-      billing: "YEARLY",
-      amount: 1200000,
-      status: "FAILED",
-      days: 9,
-      email: "e.lopez@globalfoundries.com",
-      userId: users.marcus.id,
-    },
-    {
-      planId: "premium",
-      billing: "YEARLY",
-      amount: 49900,
-      status: "SUCCEEDED",
-      days: 4,
-      email: "sarah.j@creativestudio.com",
-    },
-    {
-      planId: "enterprise",
-      billing: "MONTHLY",
-      amount: 129900,
-      status: "SUCCEEDED",
-      days: 6,
-      email: "marcus.k@techcorp.io",
-      userId: users.marcusrec.id,
-    },
-  ];
+  for (const [index, payment] of BILLING_HISTORY.entries()) {
+    const { days, user, ...data } = payment;
+    const plan = planBySlug[data.planSlug];
 
-  for (const [index, payment] of billingHistory.entries()) {
-    const { days, ...data } = payment;
-
-    await prisma.payment.create({
-      data: {
-        ...data,
-        stripeSessionId: `seed_cs_${String(index + 1).padStart(4, "0")}`,
-        createdAt: daysAgo(days),
-      },
+    await Payment.create({
+      ...data,
+      planId: plan?._id,
+      userId: user ? users[user]?._id : undefined,
+      stripeSessionId: `seed_cs_${String(index + 1).padStart(4, "0")}`,
+      createdAt: daysAgo(days),
     });
   }
 
-  console.log("Seeding admin user rows…");
-  for (const row of ADMIN_USER_ROWS) {
+  console.log("Seeding admin notes…");
+  for (const [index, row] of ADMIN_USER_ROWS.entries()) {
     const user = users[row.user];
-    if (user) {
-      await prisma.activity.create({
-        data: {
-          userId: users.admin.id,
-          type: "ADMIN_NOTE",
-          message: `${user.name} (${user.role.toLowerCase()}) — ${row.action}`,
-          createdAt: daysAgo(ADMIN_USER_ROWS.indexOf(row) + 1),
-        },
-      });
-    }
+
+    if (!user) continue;
+
+    await Activity.create({
+      userId: users.admin._id,
+      type: "admin_note",
+      message: `${user.name} (${user.role}) — ${row.action}`,
+      createdAt: daysAgo(index + 1),
+    });
   }
+
+  await Promise.all([
+    Plan.syncIndexes(),
+    Company.syncIndexes(),
+    User.syncIndexes(),
+    Job.syncIndexes(),
+    SavedJob.syncIndexes(),
+    Application.syncIndexes(),
+    Payment.syncIndexes(),
+    Activity.syncIndexes(),
+  ]);
 
   console.log("\nSeed complete.");
   console.log(`Login with any seeded account using the password: ${SEED_PASSWORD}`);
@@ -1128,5 +1120,6 @@ main()
     process.exitCode = 1;
   })
   .finally(async () => {
-    await prisma.$disconnect();
+    await disconnectDB();
+    await mongoose.connection.close().catch(() => {});
   });
